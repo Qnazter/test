@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สรุปโครงงาน School Management System (Java)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Sarabun', sans-serif;
+    color: #2D3748;
+    line-height: 1.6;
+    font-size: 13.5px;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    text-align: center;
+    border-bottom: 2px solid #3182CE;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    margin: 0 0 6px 0;
+    color: #2B6CB0;
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+  }
+  .badge-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0 4px;
+  }
+  .badge-teacher { background: #EBF8FF; color: #2B6CB0; border: 1px solid #BEE3F8; }
+  .badge-student { background: #F0FFF4; color: #276749; border: 1px solid #C6F6D5; }
+  
+  h2 {
+    color: #2B6CB0;
+    font-size: 17px;
+    font-weight: 600;
+    border-left: 4px solid #3182CE;
+    padding-left: 10px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+  }
+  h3 {
+    color: #2D3748;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  p {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 12.5px;
+  }
+  th, td {
+    border: 1px solid #E2E8F0;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #EDF2F7;
+    color: #2D3748;
+    font-weight: 600;
+  }
+  tr:nth-child(even) {
+    background-color: #F7FAFC;
+  }
+  .highlight-box {
+    background-color: #F7FAFC;
+    border-left: 4px solid #4299E1;
+    padding: 12px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 14px;
+  }
+  .warning-box {
+    background-color: #FFFDF5;
+    border-left: 4px solid #ECC94B;
+    padding: 12px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 14px;
+  }
+  code {
+    font-family: Consolas, monospace;
+    background-color: #EDF2F7;
+    color: #C53030;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+  pre {
+    background-color: #2D3748;
+    color: #F7FAFC;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    overflow-x: auto;
+    margin: 8px 0 12px 0;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  ul, ol {
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>เอกสารสรุปโครงงาน: ระบบจัดการข้อมูลโรงเรียน (School System)</h1>
+  <p>วิชา 960103 การเขียนโปรแกรมคอมพิวเตอร์ (Java Console Application)</p>
+</div>
+
+<h2>1. ภาพรวมของโปรแกรม (System Overview)</h2>
+<p>
+  โปรแกรมนี้เป็นระบบจัดการข้อมูลการศึกษาจำลอง ทำงานบนหน้าต่างคำสั่ง (Console CLI) โดยใช้ภาษา <strong>Java</strong> 
+  มีการแบ่งสิทธิ์การใช้งานออกเป็น 2 บทบาทหลัก ได้แก่ 
+  <span class="badge-role badge-teacher">ครู (Teacher)</span> และ 
+  <span class="badge-role badge-student">นักเรียน (Student)</span> 
+  โดยเน้นการใช้ <strong>Array 2 มิติ (2D Array)</strong> ในการจัดเก็บและจำลองความสัมพันธ์ของข้อมูล (Relational Data)
+</p>
+
+<h2>2. ตัวแปรทั้งหมดในระบบ (Variables & Data Structures)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 18%;">ชื่อตัวแปร</th>
+      <th style="width: 15%;">ชนิดข้อมูล</th>
+      <th style="width: 32%;">โครงสร้างข้อมูล (Columns)</th>
+      <th>หน้าที่การทำงาน</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>students</code></td>
+      <td><code>String[][]</code></td>
+      <td>[0] รหัส, [1] ชื่อ, [2] ห้อง</td>
+      <td>เก็บรายชื่อและห้องของนักเรียนทั้งหมดในโรงเรียน</td>
+    </tr>
+    <tr>
+      <td><code>teachers</code></td>
+      <td><code>String[][]</code></td>
+      <td>[0] รหัสครู, [1] ชื่อครู</td>
+      <td>เก็บข้อมูลครูผู้สอนในระบบ</td>
+    </tr>
+    <tr>
+      <td><code>subjects</code></td>
+      <td><code>String[][]</code></td>
+      <td>[0] รหัสวิชา, [1] ชื่อวิชา, [2] รหัสครูผู้สอน</td>
+      <td>เก็บรายวิชาและระบุว่าครูท่านใดเป็นผู้สอนวิชานั้น</td>
+    </tr>
+    <tr>
+      <td><code>scores</code></td>
+      <td><code>double[][]</code></td>
+      <td>แถว: ลำดับนักเรียน, คอลัมน์: ลำดับวิชา</td>
+      <td>เก็บบันทึกคะแนน (0-100) ค่าเริ่มต้นเป็น -1 (ยังไม่กรอก)</td>
+    </tr>
+    <tr>
+      <td><code>attendanceCounts</code></td>
+      <td><code>int[][]</code></td>
+      <td>แถว: ลำดับนักเรียน, คอลัมน์: [0]มา [1]ขาด [2]ลา</td>
+      <td>เก็บสะสมจำนวนครั้งในการเข้าเรียนของนักเรียนแต่ละคน</td>
+    </tr>
+    <tr>
+      <td><code>schedule</code></td>
+      <td><code>String[][]</code></td>
+      <td>[0]วัน, [1]คาบ, [2]วิชา, [3]รหัสครู, [4]ชื่อครู, [5]ห้อง</td>
+      <td>ตารางสอนและตารางเรียน ใช้ร่วมกันทั้งครูและนักเรียน</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="highlight-box">
+  <strong>💡 ตัวแปรควบคุมการทำงานในฟังก์ชัน main:</strong>
+  <ul>
+    <li><code>Scanner input</code>: อ็อบเจกต์สำหรับรับค่าข้อความและตัวเลขจากผู้ใช้งานผ่านคีย์บอร์ด</li>
+    <li><code>role</code>: ตัวแปรเก็บสิทธิ์ที่เลือกตอนเริ่มโปรแกรม (<code>1</code>: ครู, <code>2</code>: นักเรียน, <code>0</code>: ออกจากโปรแกรม)</li>
+    <li><code>loginUsers</code>: ตัวแปรพอยน์เตอร์ ชี้ไปยัง <code>teachers</code> หรือ <code>students</code> ตาม Role เพื่อนำไปตรวจสอบรหัส</li>
+    <li><code>loggedIn</code>: ตัวแปรชนิด boolean คุมลูปการทำงานในหน้าเมนูหลักของผู้ใช้ขณะล็อกอินอยู่</li>
+  </ul>
+</div>
+
+<div class="page-break"></div>
+
+<h2>3. เจาะลึกตัวแปร <code>userIndex</code> และทำไมต้องตั้งค่าเป็น <code>-1</code></h2>
+<p>
+  <code>userIndex</code> คือตัวแปรประเภทจำนวนเต็ม (<code>int</code>) ทำหน้าที่เก็บ <strong>"ตำแหน่งดัชนี (Index)"</strong> 
+  ใน Array ว่าผู้ใช้ที่ล็อกอินสำเร็จคือคนที่ลำดับที่เท่าใด เช่น <code>teachers[userIndex]</code> 
+  หรือ <code>students[userIndex]</code>
+</p>
+
+<h3>ทำไมต้องเริ่มต้นด้วย -1 (`userIndex = -1`) ?</h3>
+<ul>
+  <li><strong>Array ในภาษา Java เริ่มต้นนับที่ 0:</strong> ถ้าเราตั้งค่าเริ่มต้นเป็น 0 ระบบจะเข้าใจว่าผู้ใช้ล็อกอินเป็นบุคคลแรกในทันที ทั้ง ๆ ที่ยังไม่ได้กรอกรหัสผ่าน</li>
+  <li><strong>ดัชนีของ Array ไม่มีค่าติดลบ:</strong> เลข <code>-1</code> จึงเป็นค่าสถานะพิเศษ (Sentinel Value) เพื่อบอกอย่างชัดเจนว่า <strong>"ยังไม่ได้ล็อกอิน / รหัสไม่ถูกต้อง"</strong></li>
+</ul>
+
+<h3>ขั้นตอนการทำงานของ <code>userIndex</code> ในโค้ด:</h3>
+<pre>
+int userIndex = -1; // 1. กำหนดค่าเริ่มต้นเป็น -1 (แปลว่า: ยังไม่ได้ล็อกอิน)
+
+while (userIndex == -1) { // 2. ตราบใดที่ยังเป็น -1 ให้วนถามรหัสต่อไป
+    System.out.print("กรอกรหัสผู้ใช้ (0 = กลับ): ");
+    String id = input.nextLine();
+
+    if (id.equals("0")) break; // ผู้ใช้กดยกเลิก (userIndex ยังคงเป็น -1)
+
+    // 3. วนลูปตรวจสอบรหัสในระบบ
+    for (int i = 0; i < loginUsers.length; i++) {
+        if (loginUsers[i][0].equals(id)) {
+            userIndex = i; // 4. หากพบรหัสตรงกัน ให้บันทึกตำแหน่ง i ทันที (เช่น 0, 1)
+            break;
+        }
+    }
+
+    // 5. หากตรวจครบแล้วยังไม่พบ userIndex จะยังคงเป็น -1
+    if (userIndex == -1) {
+        System.out.println("ไม่พบรหัส กรุณาลองใหม่");
+    }
+}
+
+// 6. เมื่อหลุดลูปออกมา ถ้า userIndex ยังเป็น -1 แปลว่าผู้ใช้กด '0' เพื่อยกเลิก
+if (userIndex == -1) {
+    continue; // กระโดดข้ามเมนูด้านล่าง แล้วกลับไปหน้าเลือกบทบาท (Role) ทันที
+}
+</pre>
+
+<h2>4. สรุปฟีเจอร์การทำงานของระบบ (System Features)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 50%;">ฝั่งครูผู้สอน (Teacher Menu)</th>
+      <th style="width: 50%;">ฝั่งนักเรียน (Student Menu)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <strong>1. รายชื่อนักเรียน:</strong> แสดงนักเรียนทั้งหมดในโรงเรียน<br>
+        <strong>2. ค้นหาข้อมูลนักเรียน:</strong> ค้นหาด้วยรหัส S001-S005<br>
+        <strong>3. กรอก/แก้ไขคะแนน:</strong> เลือกเฉพาะวิชาที่ครูท่านนั้นสอนจริง กรอกคะแนนช่วง 0–100 (กด X เพื่อยกเลิกได้)<br>
+        <strong>4. ดูคะแนนและเกรด:</strong> แสดงเกรดนักเรียนเฉพาะวิชาที่ตนเองสอน<br>
+        <strong>5. บันทึกการเข้าเรียน:</strong> บันทึก มา (1), ขาด (2), ลา (3)<br>
+        <strong>6. ดูสรุปการเข้าเรียน:</strong> สรุปยอดรวมจำนวนครั้งการมาเรียน<br>
+        <strong>7. ตารางสอนของฉัน:</strong> กรองเฉพาะคาบที่ครูท่านนั้นสอน
+      </td>
+      <td>
+        <strong>1. ข้อมูลส่วนตัว:</strong> แสดงรหัส ชื่อ และห้องเรียนของตนเอง<br>
+        <strong>2. คะแนนและเกรดของฉัน:</strong> แสดงคะแนนและเกรดเฉลี่ยของตนเองครบทุกวิชา<br>
+        <strong>3. สถิติการเข้าเรียนของฉัน:</strong> เช็คยอดจำนวนครั้งที่มา ขาด ลา ของตนเอง<br>
+        <strong>4. ตารางเรียนของฉัน:</strong> ดึงตารางเรียนเฉพาะห้องของตนเอง เช่น ม.1/1 หรือ ม.1/2 ตลอดทั้งสัปดาห์<br>
+        <strong>0. ออกจากระบบ:</strong> กลับสู่หน้าล็อกอินหลัก
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>5. สรุปการแบ่งงานและเมธอดทั้งหมด (Methods & Responsibilities)</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">ผู้รับผิดชอบ</th>
+      <th style="width: 25%;">ชื่อเมธอด (Method Name)</th>
+      <th>รายละเอียดการทำงานและหน้าที่</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3"><strong>Much</strong><br>(ข้อมูลทั่วไป)</td>
+      <td><code>showStudents(...)</code></td>
+      <td>วนลูปแสดงรายชื่อนักเรียนทั้งหมดจาก Array <code>students</code> ในรูปแบบ <code>รหัส | ชื่อ | ห้อง</code></td>
+    </tr>
+    <tr>
+      <td><code>searchStudent(Scanner, students)</code></td>
+      <td>ค้นหานักเรียนจากรหัสและพิมพ์ข้อมูลออกทางหน้าจอ (แบบ 2 พารามิเตอร์)</td>
+    </tr>
+    <tr>
+      <td><code>searchStudent(Scanner, students, index)</code></td>
+      <td>ค้นหาข้อมูลนักเรียน และ <strong>return ค่า index</strong> กลับไปให้เมนูอื่นใช้งานต่อได้ทันที</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><strong>Pun</strong><br>(คะแนนและเกรด)</td>
+      <td><code>inputScores(...)</code></td>
+      <td>แสดงเฉพาะวิชาที่ครูรับผิดชอบ ตรวจสอบคะแนน 0–100 และบันทึกลง <code>scores[student][subject]</code></td>
+    </tr>
+    <tr>
+      <td><code>showResults(...)</code></td>
+      <td>ตัดเกรดอัตโนมัติ (เกรด 0–4.0) ตามเกณฑ์คะแนน สามารถกรองดูเฉพาะวิชาของครู หรือดูทุกวิชาสำหรับนักเรียน</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><strong>Jino</strong><br>(การเข้าเรียน)</td>
+      <td><code>recordAttendance(...)</code></td>
+      <td>รับค่าสถานะ 1=มา, 2=ขาด, 3=ลา แล้วเพิ่มยอดตัวเลขนับจำนวนใน <code>counts[student][status]</code></td>
+    </tr>
+    <tr>
+      <td><code>showAttendanceSummary(...)</code></td>
+      <td>ดึงยอดจำนวนครั้งที่ มา ขาด ลา ของนักเรียนคนนั้น ๆ มาแสดงผลสรุป</td>
+    </tr>
+    <tr>
+      <td rowspan="2"><strong>Tee</strong><br>(ตารางสอน/เรียน)</td>
+      <td><code>showTeacherSchedule(...)</code></td>
+      <td>กรองตารางสอนทั้งหมดจาก <code>schedule</code> โดยเปรียบเทียบรหัสครูผู้สอน (คอลัมน์ [3])</td>
+    </tr>
+    <tr>
+      <td><code>showClassSchedule(...)</code></td>
+      <td>กรองตารางเรียนทั้งหมดจาก <code>schedule</code> โดยเปรียบเทียบห้องเรียน เช่น "ม.1/1" (คอลัมน์ [5])</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. เกณฑ์การตัดเกรดของระบบ (Grading System)</h2>
+<p>ฟังก์ชัน <code>showResults</code> ใช้เงื่อนไขการตัดเกรดมาตรฐานดังนี้:</p>
+<table>
+  <thead>
+    <tr>
+      <th>ช่วงคะแนน</th>
+      <th>ระดับเกรด (Grade)</th>
+      <th>ช่วงคะแนน</th>
+      <th>ระดับเกรด (Grade)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>80 – 100 คะแนน</td>
+      <td><strong>4.0</strong></td>
+      <td>60 – 64 คะแนน</td>
+      <td><strong>2.0</strong></td>
+    </tr>
+    <tr>
+      <td>75 – 79 คะแนน</td>
+      <td><strong>3.5</strong></td>
+      <td>55 – 59 คะแนน</td>
+      <td><strong>1.5</strong></td>
+    </tr>
+    <tr>
+      <td>70 – 74 คะแนน</td>
+      <td><strong>3.0</strong></td>
+      <td>50 – 54 คะแนน</td>
+      <td><strong>1.0</strong></td>
+    </tr>
+    <tr>
+      <td>65 – 69 คะแนน</td>
+      <td><strong>2.5</strong></td>
+      <td>ต่ำกว่า 50 คะแนน</td>
+      <td><strong>0.0</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
